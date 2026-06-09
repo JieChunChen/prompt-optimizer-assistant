@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f4ee;
+  --foreground: #101113;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "Cascadia Mono", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Customized scrollbar for dark prompt preview panel */
+.prompt-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #64646f #15151a;
+}
+
+.prompt-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.prompt-scroll::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #101016 0%, #171721 100%);
+  border-radius: 999px;
+}
+
+.prompt-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8f8fa2 0%, #6f7082 100%);
+  border-radius: 999px;
+  border: 2px solid #15151a;
+}
+
+.prompt-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a3a4b8 0%, #7f8096 100%);
+}
+
+.prompt-scroll::-webkit-scrollbar-corner {
+  background: #15151a;
 }
